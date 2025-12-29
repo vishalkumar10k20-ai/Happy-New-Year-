@@ -1,0 +1,1018 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy New Year 2026 🎉</title>
+  <style>
+    :root{
+      --bg:#060606;
+      --card:#0f0f0f;
+      --accent:#d4af37; /* gold */
+      --muted:#bdbdbd;
+      --glass: rgba(255,255,255,0.03);
+      --glow: 0 6px 30px rgba(212,175,55,0.12), 0 1px 2px rgba(0,0,0,0.6);
+      --radius:18px;
+      --ease:cubic-bezier(.2,.9,.3,1);
+    }/* Reset & base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(212,175,55,0.03), transparent),
+              linear-gradient(180deg, #070707 0%, #0a0a0a 100%);
+  color:#eee;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Page container */
+.wrap{
+  max-width:1100px;
+  margin:28px auto;
+  padding:28px;
+  border-radius:22px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: var(--glow);
+  position:relative;
+  overflow:hidden;
+}
+
+/* --- AD RESPONSIVE LOGIC --- */
+.ad-placeholder{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:60px; /* Adjust for mobile default */
+  margin:12px auto;
+  background:linear-gradient(90deg, rgba(212,175,55,0.03), rgba(255,255,255,0.01));
+  border-radius:10px;
+  color:var(--muted);
+  font-size:13px;
+  overflow: hidden;
+}
+
+/* Default: Mobile Ad is Visible, Desktop is Hidden */
+.ad-mobile { display: block; }
+.ad-desktop { display: none; }
+
+/* Desktop/Tablet Mode: If screen is wider than 768px */
+@media (min-width: 768px) {
+    .ad-mobile { display: none; }
+    .ad-desktop { display: block; }
+    .ad-placeholder { min-height: 100px; } /* More height for desktop banner */
+}
+
+/* Header / Hero */
+header{
+  display:flex;
+  gap:20px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.hero-left{
+  flex:1 1 360px;
+}
+.hero-title{
+  font-size:clamp(20px,4vw,36px);
+  font-weight:800;
+  letter-spacing:0.6px;
+  margin:0 0 10px 0;
+  color:var(--accent);
+  text-shadow: 0 6px 30px rgba(212,175,55,0.12);
+}
+.hero-sub{
+  color:var(--muted);
+  margin:0 0 18px 0;
+  line-height:1.4;
+}
+/* Sender Notification Box */
+.sender-alert {
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--accent);
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    color: #fff;
+    display: none; /* Hidden by default */
+    animation: fadeIn 1s ease;
+}
+
+.hero-cta{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.btn{
+  background:linear-gradient(180deg, rgba(212,175,55,0.14), rgba(212,175,55,0.06));
+  border:1px solid rgba(212,175,55,0.15);
+  padding:10px 16px;
+  border-radius:12px;
+  cursor:pointer;
+  color:#fff;
+  font-weight:600;
+  transition:transform .25s var(--ease), box-shadow .25s var(--ease);
+  backdrop-filter: blur(6px);
+}
+.btn:hover{transform:translateY(-4px); box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+.btn.ghost{ background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted) }
+
+.hero-right{
+  width:260px;
+  min-width:200px;
+  border-radius:14px;
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 10px 30px rgba(0,0,0,0.7);
+  border:1px solid rgba(255,255,255,0.02);
+}
+.hero-right img{display:block; width:100%; height:100%; object-fit:cover; filter:contrast(1.03) saturate(1.05) brightness(.98)}
+
+/* Sections */
+section{margin-top:22px; display:grid; gap:12px}
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+  border-radius:14px;
+  padding:16px;
+  border:1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.6);
+}
+
+/* Real Story section - Expanded Height */
+.story-box{
+  max-height:500px;
+  overflow:auto;
+  padding:20px;
+  border-radius:12px;
+  background:linear-gradient(180deg, rgba(212,175,55,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(212,175,55,0.06);
+  line-height:1.8;
+  color:#f3efe6;
+  font-size:15px;
+  text-align: justify;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,0.6);
+}
+.story-box p { margin-bottom: 15px; }
+.story-box::-webkit-scrollbar{height:8px; width:8px}
+.story-box::-webkit-scrollbar-thumb{background:rgba(212,175,55,0.22);border-radius:8px}
+
+/* Name & Shayari generator */
+.gen-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+.gen-row input[type="text"]{
+  padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,0.04);
+  background:transparent; color:#fff; flex:1 1 300px;
+  outline:none; font-size:15px;
+}
+.wishes-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+  margin-top:12px;
+}
+.wish-card{
+  padding:12px;
+  border-radius:12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.003));
+  border:1px solid rgba(255,255,255,0.03);
+  position:relative;
+  overflow:hidden;
+  min-height:110px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:transform .22s var(--ease), box-shadow .22s var(--ease);
+}
+.wish-card:hover{transform:translateY(-6px); box-shadow:0 18px 40px rgba(0,0,0,0.7)}
+.wish-text{font-size:14px; line-height:1.5; color:#fff; margin-bottom:8px}
+.wish-meta{display:flex; justify-content:space-between; align-items:center; gap:8px}
+.mini-btn{background:transparent; border:1px solid rgba(255,255,255,0.04); padding:8px 10px; border-radius:10px; cursor:pointer; color:var(--muted); font-weight:600}
+.mini-btn.copy{border-color:rgba(212,175,55,0.09); color:var(--accent)}
+
+/* Photo preview */
+.photo-frame{
+  width:220px; height:220px; border-radius:14px; overflow:hidden; display:flex; align-items:center; justify-content:center;
+  border:1px solid rgba(212,175,55,0.08); box-shadow:0 10px 30px rgba(0,0,0,0.6);
+  background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.2));
+}
+.photo-frame img{max-width:100%; max-height:100%; object-fit:cover; display:block}
+
+/* Location + Clock */
+.location-wrap{display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+.clock{
+  font-weight:700; color:var(--accent); font-size:20px;
+  letter-spacing:0.8px;
+  text-shadow: 0 6px 30px rgba(212,175,55,0.09);
+}
+.loc-text{color:var(--muted); font-size:14px}
+
+/* Sharing */
+.share-row{display:flex; gap:10px; flex-wrap:wrap}
+/* All share buttons text color set to white */
+.share-btn{
+    padding:10px 12px; 
+    border-radius:12px; 
+    border:1px solid rgba(255,255,255,0.04); 
+    background:transparent; 
+    cursor:pointer; 
+    font-weight:700; 
+    color: #fff !important; 
+}
+.share-btn:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* Music player */
+.music-controls{display:flex; gap:10px; align-items:center}
+.music-toggle{padding:10px 12px; border-radius:12px; cursor:pointer; border:1px solid rgba(255,255,255,0.04); background:linear-gradient(90deg, rgba(212,175,55,0.06), rgba(255,255,255,0.02)); color:var(--accent); font-weight:700}
+
+/* Language Modal */
+.lang-modal{
+  position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:linear-gradient(0deg, rgba(0,0,0,0.7), rgba(0,0,0,0.7));
+  z-index:9999; backdrop-filter: blur(4px);
+  animation:fadeIn .4s var(--ease) both;
+}
+.lang-card{
+  width:90%; max-width:560px; background:linear-gradient(180deg, #080808, #0c0c0c); border-radius:18px; padding:26px;
+  border:1px solid rgba(212,175,55,0.06);
+  box-shadow:0 30px 80px rgba(0,0,0,0.7);
+  text-align:center;
+}
+.lang-card h2{margin:0 0 8px 0; color:var(--accent); font-size:22px}
+.lang-card p{margin:0 0 18px 0; color:var(--muted)}
+.lang-actions{display:flex; gap:12px; justify-content:center; margin-top:10px}
+
+/* Share Modal */
+.share-modal{
+  position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:10010; padding:20px;
+  background:linear-gradient(0deg, rgba(0,0,0,0.6), rgba(0,0,0,0.6));
+}
+.share-card{width:100%; max-width:720px; background:#0b0b0b; border-radius:14px; padding:18px; border:1px solid rgba(212,175,55,0.06);}
+.share-card textarea{width:100%; min-height:120px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.04); padding:10px; border-radius:8px}
+.share-actions{display:flex; gap:10px; justify-content:flex-end; margin-top:10px}
+
+/* small screens */
+@media (max-width:720px){
+  .hero-right{order:-1; width:100%}
+  .wrap{margin:12px; padding:18px}
+  .photo-frame{width:180px;height:180px}
+}
+
+/* subtle animations */
+@keyframes fadeIn{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+.fade-up{animation:fadeIn .6s var(--ease) both}
+.glow-text{color:var(--accent); text-shadow:0 6px 30px rgba(212,175,55,0.18)}
+
+  </style>
+</head>
+<body>
+  <!-- Language Modal (full screen overlay) -->
+  <div id="langModal" class="lang-modal" aria-hidden="false">
+    <div class="lang-card fade-up" role="dialog" aria-labelledby="langTitle">
+      <h2 id="langTitle">Choose Language / भाषा चुनें</h2>
+      <p id="langDesc">Select your preferred language for the wishes and site content.</p>
+      <div class="lang-actions">
+        <button class="btn" id="langEnBtn">English</button>
+        <button class="btn" id="langHiBtn">हिन्दी</button>
+      </div>
+      <p style="margin-top:14px; color:var(--muted); font-size:13px">You can change language later from the top-right menu.</p>
+    </div>
+  </div>  
+  
+  <!-- Share Modal -->  
+  <div id="shareModal" class="share-modal" role="dialog" aria-hidden="true">
+    <div class="share-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <strong id="sharePlatform" style="color:var(--accent)">Share</strong>
+          <div style="font-size:12px; color:var(--muted)" id="shareSubtitle">Preview - Link will be auto-added</div>
+        </div>
+        <div><button class="btn ghost" id="closeShare">Close</button></div>
+      </div>
+      <textarea id="shareMessage" readonly></textarea>
+      <div class="share-actions">
+        <button class="mini-btn" id="copyShare" style="color:#fff">Copy Message</button>
+        <button class="mini-btn" id="nativeShare" style="color:#fff">Use Device Share</button>
+        <button class="btn" id="openPlatform">Open Platform</button>
+      </div>
+    </div>
+  </div>  
+  
+  <div class="wrap" id="mainWrap" aria-live="polite">
+    
+    <!-- RESPONSIVE ADSTERRA CONTAINER -->
+    <div class="ad-placeholder card">
+        <!-- MOBILE AD (320x50) - Visible only on Mobile -->
+        <div class="ad-mobile">
+            <script>
+                atOptions = {
+                  'key' : '046443a6881b8ace0aafde8865d623c7',
+                  'format' : 'iframe',
+                  'height' : 50,
+                  'width' : 320,
+                  'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="https://www.highperformanceformat.com/046443a6881b8ace0aafde8865d623c7/invoke.js"></script>
+        </div>
+
+        <!-- DESKTOP AD (728x90) - Visible only on Desktop -->
+        <div class="ad-desktop">
+            <script>
+              atOptions = {
+                'key' : '516a8898c2f6b1a5c168d7200cebde19',
+                'format' : 'iframe',
+                'height' : 90,
+                'width' : 728,
+                'params' : {}
+              };
+            </script>
+            <script type="text/javascript" src="https://www.highperformanceformat.com/516a8898c2f6b1a5c168d7200cebde19/invoke.js"></script>
+        </div>
+    </div>
+    
+    <header class="fade-up">
+      <div class="hero-left">
+        <!-- New Alert Box for incoming wishes -->
+        <div id="senderAlert" class="sender-alert">
+           🎉 <span id="senderNameDisplay">Someone</span> sent you a special wish!
+        </div>
+
+        <h1 class="hero-title glow-text" id="pageTitle">Happy New Year 2026</h1>
+        <p class="hero-sub" id="pageSub">A golden festive greeting page to celebrate new beginnings — personalized wishes, shayaris, and more.</p>
+
+        <div class="hero-cta" style="margin-top:8px">
+          <button class="btn" id="genOpenBtn">Create Your Wish</button>
+          <button class="btn ghost" id="langToggle">Language: <span id="curLang">EN</span></button>
+          <button class="btn" id="shareHero">Share This</button>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:12px; align-items:center; flex-wrap:wrap">
+          <div class="music-controls card" style="padding:10px;">
+            <button class="music-toggle" id="musicToggle">Play Music</button>
+            <div style="color:var(--muted); font-size:13px">Background music: <strong>Music.Mp3</strong></div>
+          </div>
+          <div class="card" style="padding:10px; display:flex; gap:10px; align-items:center;">
+            <div style="font-size:13px; color:var(--muted)">Your Time:</div>
+            <div class="clock" id="liveClock">--:--:--</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right card" aria-hidden="false">
+        <!-- Hero image -->
+        <img id="heroImage" src="new-year-2026-wishes-images-and-greeting-messages.jpg" alt="New Year 2026 Hero Image">
+      </div>
+    </header>
+
+    <!-- The Real Story of New Year -->
+    <section id="storySection" class="fade-up card" aria-labelledby="storyTitle">
+      <h2 id="storyTitle" class="glow-text" style="margin:0 0 6px 0">The Real Story of New Year</h2>
+      <div class="story-box" id="storyBox" tabindex="0">
+        <!-- Content will be filled by JS (approx 100 lines) -->
+      </div>
+    </section>
+
+    <!-- Name & Shayari Generator -->
+    <section id="generatorSection" class="fade-up card" aria-labelledby="genTitle">
+      <h2 id="genTitle" class="glow-text" style="margin:0 0 6px 0">Name & Shayari Generator</h2>
+      <p style="color:var(--muted); font-size:13px; margin-bottom:10px;">Enter your name to create your own magic link to share with others!</p>
+      
+      <div style="display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap;">
+        <div style="flex:1 1 420px;">
+          <div class="gen-row">
+            <input id="nameInput" type="text" placeholder="Enter Your Name / अपना नाम लिखें" maxlength="34" />
+            <button class="btn" id="genBtn">Generate Wishes</button>
+            <button class="btn ghost" id="clearBtn">Clear</button>
+          </div>
+
+          <div class="wishes-grid" id="wishesGrid" aria-live="polite" style="margin-top:14px">
+            <!-- Generated wish cards will appear here -->
+          </div>
+        </div>
+
+        <div style="width:260px; min-width:200px; display:flex; flex-direction:column; gap:12px; align-items:center;">
+          <div class="photo-frame card" id="photoPreview">
+            <img src="images.jpeg" alt="Decorative" id="previewImg">
+          </div>
+          <label class="btn" style="width:100%; text-align:center; cursor:pointer;">
+            Upload Photo
+            <input id="fileInput" type="file" accept="image/*" style="display:none">
+          </label>
+          <div style="width:100%; display:flex; gap:8px">
+            <button class="mini-btn" id="applyOverlay">Apply Name Overlay</button>
+            <button class="mini-btn" id="downloadImage">Download Preview</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Upload -->
+    <section class="fade-up card" aria-labelledby="photoTitle">
+      <h3 id="photoTitle" style="margin:0 0 8px 0">Photo Upload & Preview</h3>
+      <p class="loc-text" style="margin:0 0 8px 0">Upload an image and see an instant client-side preview inside a festive frame.</p>
+      <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap">
+        <div class="photo-frame" style="width:120px; height:120px;">
+          <img id="miniPreview" src="images.jpeg" alt="mini preview">
+        </div>
+        <div style="flex:1">
+          <div style="display:flex; gap:10px;">
+            <input id="fileInput2" type="file" accept="image/*">
+            <button class="btn ghost" id="resetPhoto">Reset</button>
+          </div>
+          <div id="photoInfo" style="margin-top:8px; color:var(--muted); font-size:13px">Note: Custom uploaded photos remain on your device and cannot be shared via link without a server. But your Name will be shared!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location & Timeline -->
+    <section id="locSection" class="fade-up card" aria-labelledby="locTitle">
+      <h3 id="locTitle" class="glow-text" style="margin:0 0 8px 0">Location & Timeline</h3>
+      <div class="location-wrap">
+        <div>
+          <div class="loc-text">Detected Location:</div>
+          <div id="locationDisplay" style="font-weight:700; color:#fff">Detecting…</div>
+        </div>
+        <div>
+          <div class="loc-text">Local Time:</div>
+          <div class="clock" id="localClock">--:--:--</div>
+        </div>
+        <div style="margin-left:auto; text-align:right">
+          <div class="loc-text">Timezone:</div>
+          <div id="tzName" style="font-weight:700; color:var(--muted)">--</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Sharing -->
+    <section class="fade-up card" aria-labelledby="shareTitle">
+      <h3 id="shareTitle" class="glow-text" style="margin:0 0 8px 0">Share & Celebrate</h3>
+      <p style="margin:0 0 10px 0; color:var(--muted)">Share your generated wishes directly. Your Name will be included in the link!</p>
+      <div class="share-row">
+        <button class="share-btn" data-platform="whatsapp">WhatsApp</button>
+        <button class="share-btn" data-platform="facebook">Facebook</button>
+        <button class="share-btn" data-platform="twitter">Twitter</button>
+        <button class="share-btn" data-platform="telegram">Telegram</button>
+        <button class="share-btn" data-platform="copy">Copy Link</button>
+        <button class="share-btn" data-platform="native">All Share</button>
+      </div>
+    </section>
+
+    <!-- Bottom Adsterra (Also Responsive) -->
+    <div class="ad-placeholder card" style="margin-top:18px;">
+        <!-- MOBILE -->
+        <div class="ad-mobile">
+          <script>
+            atOptions = {
+              'key' : '046443a6881b8ace0aafde8865d623c7',
+              'format' : 'iframe',
+              'height' : 50,
+              'width' : 320,
+              'params' : {}
+            };
+          </script>
+          <script src="https://www.highperformanceformat.com/046443a6881b8ace0aafde8865d623c7/invoke.js"></script>
+        </div>
+        <!-- DESKTOP -->
+        <div class="ad-desktop">
+          <script>
+            atOptions = {
+              'key' : '516a8898c2f6b1a5c168d7200cebde19',
+              'format' : 'iframe',
+              'height' : 90,
+              'width' : 728,
+              'params' : {}
+            };
+          </script>
+          <script src="https://www.highperformanceformat.com/516a8898c2f6b1a5c168d7200cebde19/invoke.js"></script>
+        </div>
+    </div>
+
+    <footer style="margin-top:18px; text-align:center; color:var(--muted); font-size:13px">
+      © 2026 • Made with VISHAL ❤️ • Enjoy the moment
+    </footer>
+
+  </div>  <!-- Hidden audio (music.Mp3) & scripts --><audio id="bgMusic" src="music.Mp3" loop preload="auto"></audio>
+
+  <script>
+    /*******************************
+     * Basic DOM helpers & state
+     *******************************/
+    const state = {
+      lang: localStorage.getItem('ny_lang') || null, // 'en' or 'hi'
+      generated: [],
+      sharedName: null
+    };
+
+    const langModal = document.getElementById('langModal');
+    const langEnBtn = document.getElementById('langEnBtn');
+    const langHiBtn = document.getElementById('langHiBtn');
+    const curLangSpan = document.getElementById('curLang');
+    const langToggle = document.getElementById('langToggle');
+
+    const nameInput = document.getElementById('nameInput');
+    const genBtn = document.getElementById('genBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const wishesGrid = document.getElementById('wishesGrid');
+
+    const fileInput = document.getElementById('fileInput');
+    const previewImg = document.getElementById('previewImg');
+    const applyOverlay = document.getElementById('applyOverlay');
+    const downloadImage = document.getElementById('downloadImage');
+
+    const fileInput2 = document.getElementById('fileInput2');
+    const miniPreview = document.getElementById('miniPreview');
+    const resetPhoto = document.getElementById('resetPhoto');
+
+    const liveClock = document.getElementById('liveClock');
+    const localClock = document.getElementById('localClock');
+    const tzName = document.getElementById('tzName');
+    const locationDisplay = document.getElementById('locationDisplay');
+
+    const shareButtons = document.querySelectorAll('.share-btn');
+    const shareHero = document.getElementById('shareHero');
+
+    const musicToggle = document.getElementById('musicToggle');
+    const bgMusic = document.getElementById('bgMusic');
+
+    // Share modal elements
+    const shareModal = document.getElementById('shareModal');
+    const sharePlatform = document.getElementById('sharePlatform');
+    const shareSubtitle = document.getElementById('shareSubtitle');
+    const shareMessage = document.getElementById('shareMessage');
+    const copyShare = document.getElementById('copyShare');
+    const openPlatform = document.getElementById('openPlatform');
+    const nativeShare = document.getElementById('nativeShare');
+    const closeShare = document.getElementById('closeShare');
+
+    // Content areas
+    const storyBox = document.getElementById('storyBox');
+    const pageTitle = document.getElementById('pageTitle');
+    const pageSub = document.getElementById('pageSub');
+    const genTitle = document.getElementById('genTitle');
+    
+    // Sender Alert
+    const senderAlert = document.getElementById('senderAlert');
+    const senderNameDisplay = document.getElementById('senderNameDisplay');
+
+    /*******************************
+     * CYCLE LOGIC: Check for Name in URL
+     *******************************/
+    function checkUrlForName() {
+        const params = new URLSearchParams(window.location.search);
+        const n = params.get('n');
+        if (n) {
+            const decodedName = decodeURIComponent(n);
+            state.sharedName = decodedName;
+            
+            // Show alert
+            senderNameDisplay.textContent = decodedName;
+            senderAlert.style.display = 'block';
+            
+            // Update Page Title
+            setTimeout(() => {
+                pageTitle.textContent = `${decodedName} Wishes You Happy New Year 2026`;
+            }, 500);
+
+            // Create Canvas with this name immediately for visual impact
+            createCanvasWithName(decodedName);
+        }
+    }
+
+    // Helper to draw name on canvas automatically
+    function createCanvasWithName(name) {
+        const img = new Image();
+        img.src = 'images.jpeg'; // Default image
+        img.onload = () => {
+             const canvas = document.createElement('canvas');
+             canvas.width = img.naturalWidth || 800;
+             canvas.height = img.naturalHeight || 800;
+             const ctx = canvas.getContext('2d');
+             ctx.drawImage(img,0,0,canvas.width,canvas.height);
+             const g = ctx.createLinearGradient(0,canvas.height*0.7,0,canvas.height);
+             g.addColorStop(0,'rgba(0,0,0,0.0)');
+             g.addColorStop(1,'rgba(0,0,0,0.6)');
+             ctx.fillStyle = g;
+             ctx.fillRect(0,canvas.height*0.7,canvas.width,canvas.height*0.3);
+             ctx.font = `bold ${Math.floor(canvas.width/12)}px serif`;
+             ctx.fillStyle = 'rgba(212,175,55,0.95)';
+             ctx.textAlign = 'center';
+             ctx.fillText(name, canvas.width/2, canvas.height*0.92);
+             
+             // Update previews
+             const dataUrl = canvas.toDataURL('image/jpeg');
+             previewImg.src = dataUrl;
+             miniPreview.src = dataUrl;
+             // Update hero image if possible
+             const heroImg = document.getElementById('heroImage');
+             if(heroImg) heroImg.src = dataUrl;
+        }
+    }
+
+    /*******************************
+     * Modals
+     *******************************/
+    function showLangModal(show=true){
+      if(show){
+        langModal.style.display='flex';
+        document.body.style.overflow='hidden';
+      } else {
+        langModal.style.display='none';
+        document.body.style.overflow='';
+      }
+    }
+
+    function showShareModal(show=true){
+      if(show){
+        shareModal.style.display='flex';
+        shareModal.setAttribute('aria-hidden','false');
+        document.body.style.overflow='hidden';
+      } else {
+        shareModal.style.display='none';
+        shareModal.setAttribute('aria-hidden','true');
+        document.body.style.overflow='';
+      }
+    }
+
+    function escapeHtml(unsafe){
+      return unsafe.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#039;");
+    }
+
+    /*******************************
+     * Templates
+     *******************************/
+    const templates = {
+      en: [
+        "Happy New Year, [NAME]! May the next 365 days unfold like a golden book of joy and success.",
+        "Cheers to new beginnings, [NAME]! May every challenge turn into opportunity this year.",
+        "[NAME], may your dreams find wings and your heart find peace in 2026. Happy New Year!",
+        "To [NAME]: May laughter light your days and courage guide your nights. Welcome 2026!",
+        "Wishing you a year of abundance, health, and unforgettable moments, dear [NAME].",
+        "[NAME], may every sunrise bring fresh hope and every sunset bring calm. Happy New Year.",
+        "New Year, new chances — [NAME], grab them boldly and shine brighter than ever!",
+        "May 2026 be the chapter where [NAME] wins big, loves deeper, and smiles wider.",
+        "To [NAME] — here’s to bold steps, kind hearts, and moments that become memories. Happy New Year!",
+        "Remember: [NAME], small consistent steps create great journeys. Walk into 2026 with confidence."
+      ],
+      hi: [
+        "नया साल मुबारक हो, [NAME]! यह साल आपके लिए खुशियों और कामयाबी से भरा रहे।",
+        "[NAME], नयी शुरुआत की शुभकामनाएँ — हर मुश्किल आपके लिए मौके बन जाए।",
+        "2026 में [NAME] के जीवन में खुशियों का नया सूरज उगे, शुभ नववर्ष!",
+        "[NAME] — हँसी रहे लबों पर, हौसला रहे दिल में। नया साल मुबारक!",
+        "आपके सपने पूरे हों और ज़िंदगी में मिठास घुल जाए — ये दुआ है, [NAME]।",
+        "[NAME], हर सुबह नई उम्मीद और हर शाम सुकून दे। हैप्पी न्यू ईयर!",
+        "नया साल, नए इरादे — [NAME], इन इरादों को पूरा करने का समय आ गया है!",
+        "2026 वही साल बन जाए जब [NAME] ने सबको हैरान कर दिया — शुभकामनाएँ!",
+        "[NAME] — प्यार बढ़े, कामयाबी मिले, और यादें खूबसूरत बनें। नया साल मुबारक!",
+        "याद रखें, [NAME] — छोटे कदम बड़े सफर बनाते हैं। आत्मविश्वास के साथ कदम रखें।"
+      ]
+    };
+
+    /*******************************
+     * Language UI & LONG STORY CONTENT
+     *******************************/
+    function applyLanguage(lang){
+      state.lang = lang;
+      localStorage.setItem('ny_lang', lang);
+      curLangSpan.textContent = (lang==='hi') ? 'HI' : 'EN';
+
+      if(lang==='hi'){
+        if(!state.sharedName) pageTitle.textContent = 'नया साल 2026 Mubarak 🎉';
+        pageSub.textContent = 'शानदार सोने जैसे थीम के साथ निजी शुभकामनाएँ, शायरी और फोटो प्रीव्यू।';
+        genTitle.textContent = 'नाम और शायरी जनरेटर';
+        genBtn.textContent = 'इच्छाएँ बनाएं';
+        clearBtn.textContent = 'साफ़ करें';
+        document.getElementById('storyTitle').textContent = 'नए साल की असली कहानी (इतिहास)';
+        
+        // ---- 100 LINES Hindi Story ----
+        storyBox.innerHTML = `
+          <p><strong>1. समय की शुरुआत और प्राचीन बेबीलोन:</strong><br>
+          इतिहास गवाह है कि मनुष्य हमेशा से ही समय को मापने और नए चक्र के शुरू होने का जश्न मनाता आया है। करीब 4000 साल पहले, प्राचीन बेबीलोन में नया साल मार्च के अंत में वसंत ऋतु के आगमन के साथ मनाया जाता था। इसे 'अकीतू' (Akitu) कहा जाता था। यह त्यौहार 11 दिनों तक चलता था, जहाँ लोग फसल बोने और अपने देवताओं (खासकर मर्दुक) की पूजा करते थे। उनके लिए नया साल केवल कैलेंडर बदलना नहीं, बल्कि राजा के अधिकार का नवीनीकरण और प्रकृति का पुनर्जन्म था।</p>
+
+          <p><strong>2. रोमन कैलेंडर और उलझन:</strong><br>
+          शुरुआती रोमन कैलेंडर में केवल 10 महीने होते थे और साल मार्च से शुरू होता था। उस समय कैलेंडर 304 दिनों का था। सर्दी के दिनों का कोई हिसाब नहीं था। बाद में राजा नुमा पोम्पिलियस ने 'जनवरी' और 'फरवरी' महीने जोड़े। लेकिन फिर भी, यह कैलेंडर सूर्य की परिक्रमा से मेल नहीं खाता था। भ्रष्टाचार के कारण रोमन पुजारी अपनी मर्जी से दिन घटाते-बढ़ाते थे ताकि चुनाव की तारीखें बदली जा सकें।</p>
+
+          <p><strong>3. जूलियस सीजर और जनवरी की शुरुआत:</strong><br>
+          46 ईसा पूर्व में जूलियस सीजर ने खगोलविदों की मदद से इस गड़बड़ी को ठीक किया। उन्होंने जूलियन कैलेंडर बनाया और 1 जनवरी को साल का पहला दिन घोषित किया। यह दिन 'जानूस' (Janus) देवता को समर्पित था। जानूस रोम के दरवाजों और नई शुरुआत के देवता थे। उनके दो चेहरे थे—एक पीछे (अतीत) देखता था और दूसरा आगे (भविष्य)। इसलिए, साल के पहले महीने का नाम जनवरी पड़ा।</p>
+
+          <p><strong>4. मध्यकालीन यूरोप का अंधकार:</strong><br>
+          रोम के पतन के बाद और ईसाई धर्म के प्रसार के साथ, मध्यकालीन यूरोप के कई देशों ने 1 जनवरी को नए साल के रूप में मानना बंद कर दिया। उन्हें लगा कि यह एक मूर्तिपूजक (pagan) त्यौहार है। इसके बजाय, उन्होंने 25 दिसंबर (क्रिसमस) या 25 मार्च (ईसा मसीह के जन्म की घोषणा) को साल की शुरुआत माना। सदियों तक यूरोप में अलग-अलग जगहों पर अलग-अलग तारीखों पर नया साल मनाया जाता रहा।</p>
+
+          <p><strong>5. ग्रेगोरियन कैलेंडर का सुधार (1582):</strong><br>
+          जूलियन कैलेंडर में भी एक छोटी सी खामी थी; यह सौर वर्ष से 11 मिनट बड़ा था। सदियों में यह अंतर 10 दिन का हो गया। 1582 में पोप ग्रेगरी XIII ने कैलेंडर में सुधार किया और 'ग्रेगोरियन कैलेंडर' लागू किया, जिसे आज हम पूरी दुनिया में इस्तेमाल करते हैं। उन्होंने लीप वर्ष का नियम बनाया और 1 जनवरी को फिर से आधिकारिक तौर पर साल का पहला दिन स्थापित किया। हालाँकि, ब्रिटेन और अमेरिका ने इसे 1752 तक नहीं अपनाया था।</p>
+
+          <p><strong>6. दुनिया भर की विविधता:</strong><br>
+          भले ही 1 जनवरी वैश्विक मानक है, लेकिन सांस्कृतिक नववर्ष आज भी अलग-अलग हैं। चीन में 'लूनर न्यू ईयर' (चंद्र नववर्ष) मनाया जाता है जो जनवरी या फरवरी में आता है। भारत में बैसाखी, गुड़ी पड़वा और उगादि अप्रैल के आसपास मनाए जाते हैं, जो फसल कटाई से जुड़े हैं। ईरान में 'नवरोज़' वसंत के पहले दिन मनाया जाता है। यह विविधता बताती है कि इंसान अपनी जड़ों और मौसम से कितना गहरा जुड़ा हुआ है।</p>
+
+          <p><strong>7. शोर, आतिशबाजी और बुरी आत्माएं:</strong><br>
+          क्या आपने सोचा है कि नए साल पर हम इतना शोर क्यों मचाते हैं? प्राचीन मान्यताओं के अनुसार, शोर, घंटियाँ और आतिशबाजी बुरी आत्माओं को डराने के लिए की जाती थीं। चीन में बारूद के आविष्कार के बाद पटाखों का इस्तेमाल 'नियन' नामक राक्षस को भगाने के लिए किया गया। आज भी, सिडनी से लेकर न्यूयॉर्क और दुबई तक, आतिशबाजी अंधकार पर प्रकाश की विजय और नई उम्मीद का प्रतीक है।</p>
+
+          <p><strong>8. कुछ अनोखी परंपराएं:</strong><br>
+          दुनिया भर में लोग अच्छी किस्मत के लिए अजीबोगरीब काम करते हैं। स्पेन में लोग रात के 12 बजते ही 12 अंगूर खाते हैं। स्कॉटलैंड में 'फर्स्ट-फूटिंग' की परंपरा है—यानी साल के पहले दिन आपके घर में कदम रखने वाला पहला व्यक्ति अच्छी किस्मत लाता है। अमेरिका के दक्षिणी राज्यों में 'ब्लैक-आईड पीज़' (लोबिया) खाया जाता है। ये सब रस्में भविष्य की समृद्धि की कामना करती हैं।</p>
+
+          <p><strong>9. 'बॉल ड्रॉप' और आधुनिक जश्न:</strong><br>
+          1907 में न्यूयॉर्क के टाइम्स स्क्वायर में पहली बार 'बॉल ड्रॉप' का आयोजन हुआ। बिजली के बल्बों से सजी एक विशाल गेंद का नीचे आना अब दुनिया के सबसे बड़े टीवी इवेंट्स में से एक है। यह तकनीक और परंपरा का मिश्रण है। जब हम उल्टी गिनती (Countdown) गिनते हैं, तो हम सब एक साथ एक ही पल में जी रहे होते हैं। यह एकता का प्रतीक है।</p>
+
+          <p><strong>10. संकल्प (Resolutions) का मनोविज्ञान:</strong><br>
+          नया साल हमें 'फ्रेश स्टार्ट इफेक्ट' (Fresh Start Effect) देता है। मनोवैज्ञानिक कहते हैं कि कैलेंडर का बदलना हमें अपनी पुरानी गलतियों को भुलाकर नई शुरुआत करने की प्रेरणा देता है। प्राचीन बेबीलोन के लोग उधार चुकाने का वादा करते थे, और आज हम जिम जाने या बुरी आदतें छोड़ने का वादा करते हैं। 2026 में, यह संकल्प सिर्फ खुद के लिए नहीं, बल्कि दूसरों की मदद करने का भी होना चाहिए।</p>
+
+          <p><strong>निष्कर्ष: 2026 की ओर:</strong><br>
+          आज हम जिस नए साल का जश्न मना रहे हैं, वह हजारों साल के इतिहास, खगोल विज्ञान, और मानवीय आशाओं का परिणाम है। 2026 में प्रवेश करते समय, याद रखें कि आप उन करोड़ों लोगों की श्रृंखला का हिस्सा हैं जिन्होंने अंधेरे के बाद उजाले की उम्मीद की थी। अपनी परंपराओं का सम्मान करें, अपनों को गले लगाएं और एक बेहतर इंसान बनने का संकल्प लें। <br><br>शुभ नववर्ष!</p>
+        `;
+
+      } else {
+        if(!state.sharedName) pageTitle.textContent = 'Happy New Year 2026 🎉';
+        pageSub.textContent = 'A golden festive greeting page to celebrate new beginnings.';
+        genTitle.textContent = 'Name & Shayari Generator';
+        genBtn.textContent = 'Generate Wishes';
+        clearBtn.textContent = 'Clear';
+        document.getElementById('storyTitle').textContent = 'The Real Story of New Year';
+        
+        // ---- 100 LINES English Story ----
+        storyBox.innerHTML = `
+          <p><strong>1. The Ancient Origins: Babylon and Akitu</strong><br>
+          The story of New Year’s isn't a modern invention; it is as old as civilization itself. Around 4,000 years ago, the ancient Babylonians celebrated the new year during the first new moon after the vernal equinox (late March). They called this festival 'Akitu'. It was not a one-night party but an massive 11-day religious festival. During Akitu, statues of the gods were paraded through the streets, and rites were performed to symbolize the victory of the sky god Marduk over the sea goddess Tiamat. For them, the new year was about cosmic order and the renewal of the King’s divine right to rule.</p>
+          
+          <p><strong>2. The Roman Confusion</strong><br>
+          The early Roman calendar was deeply flawed. It consisted of only 10 months and 304 days, beginning in March. The winter period was simply not counted because it had no agricultural value. It was the Roman king Numa Pompilius who added the months of Januarius and Februarius. However, the calendar was still lunar and often fell out of sync with the seasons. Corruption was rampant; Roman pontiffs would add days to the calendar to extend the terms of elected officials they favored or delay elections.</p>
+
+          <p><strong>3. Julius Caesar and the Year of Confusion</strong><br>
+          By 46 B.C., the calendar was about three months ahead of the solar year. Julius Caesar enlisted the help of Sosigenes, an Alexandrian astronomer, to fix it. They abandoned the lunar cycle and adopted a solar year of 365 and 1/4 days. This became the Julian Calendar. To align the dates, Caesar had to let the year 46 B.C. last for 445 days, which was nicknamed the "Year of Confusion". Crucially, Caesar established January 1st as the start of the year to honor Janus.</p>
+
+          <p><strong>4. Who is Janus?</strong><br>
+          January is named after Janus, the Roman god of beginnings, gates, transitions, and doorways. Janus is depicted with two faces—one looking backward into the past and the other looking forward into the future. This symbolism is perfect for the new year: a time to reflect on what has passed and to resolve for what is to come. Romans would offer sacrifices to Janus and exchange gifts of figs and honey to ensure a "sweet" year ahead.</p>
+
+          <p><strong>5. The Medieval Shift and Restoration</strong><br>
+          After the fall of Rome and the rise of Christianity, January 1st fell out of favor in medieval Europe because of its pagan origins. For centuries, the new year was celebrated on dates with religious significance, such as December 25th (Christmas) or March 25th (The Feast of the Annunciation). It wasn't until 1582, when Pope Gregory XIII introduced the Gregorian Calendar to fix the leap year error in the Julian system, that January 1st was restored as the official start of the year in Catholic countries. Protestant nations, like Britain and its colonies, resisted this "Catholic" change until 1752.</p>
+
+          <p><strong>6. A Tapestry of Global Traditions</strong><br>
+          While the Gregorian calendar is the global standard for business, cultural new years vary. The Chinese New Year follows a lunisolar calendar and emphasizes family reunions and honoring ancestors. In the Jewish calendar, Rosh Hashanah occurs in autumn and is a time of introspection. In India, festivals like Vaisakhi, Vishu, and Puthandu mark the solar new year in April, tied to harvest cycles. The Persian New Year, Nowruz, coincides exactly with the Spring Equinox, celebrating the rebirth of nature. These variations remind us that time is not just linear; it is cyclical and tied to the earth.</p>
+
+          <p><strong>7. Why Fireworks and Noise?</strong><br>
+          Have you ever wondered why we shout at midnight? In almost every culture, noise is used to drive away bad luck. In ancient times, fire was seen as a purifier. The Chinese invention of gunpowder led to firecrackers, which were exploded to scare away the mythical monster 'Nian'. In Thailand, water is thrown to cleanse sins. In Scotland, fireballs are swung to burn off the old year. The modern fireworks display is a continuation of this ancient human desire to banish the dark and welcome the light.</p>
+
+          <p><strong>8. Foods of Fortune</strong><br>
+          New Year’s traditions often revolve around food symbolizing prosperity. In Spain and parts of Latin America, people eat 12 grapes in the 12 seconds leading up to midnight—one for good luck in each month. In the southern US, black-eyed peas and collard greens are eaten (representing coins and money). In the Netherlands, ring-shaped donuts are eaten to represent the full circle of the year. In Japan, long noodles (Toshikoshi Soba) symbolize a long life.</p>
+
+          <p><strong>9. The Psychology of Resolutions</strong><br>
+          The tradition of making resolutions dates back to the Babylonians, who promised their gods to return borrowed farm equipment. Today, the "Fresh Start Effect" is a recognized psychological phenomenon. Landmarks in time, like the first day of the year, encourage us to relegate our past failures to a previous "chapter" and view the future as a clean slate. While many resolutions fail, the act of making them is a powerful assertion of hope and agency.</p>
+
+          <p><strong>10. Stepping into 2026</strong><br>
+          As we watch the ball drop or the clock strike twelve for 2026, we are participating in a ritual that binds us to our ancestors. From the clay tablets of Babylon to the digital screens of today, the sentiment remains unchanged. We gather to affirm that despite hardships, life continues, and we get another chance to get it right. <br><br>
+          So, as you share this link and send wishes to your friends, know that you are weaving another thread into this 4,000-year-old tapestry of human hope. Happy New Year!</p>
+        `;
+      }
+    }
+
+    function initLangFlow(){
+      if(state.lang){
+        applyLanguage(state.lang);
+        showLangModal(false);
+      } else {
+        showLangModal(true);
+      }
+      checkUrlForName(); // Check URL parameters after init
+    }
+
+    langEnBtn.addEventListener('click', () => { applyLanguage('en'); showLangModal(false); });
+    langHiBtn.addEventListener('click', () => { applyLanguage('hi'); showLangModal(false); });
+    langToggle.addEventListener('click', () => {
+      const newLang = (state.lang === 'hi') ? 'en' : 'hi';
+      applyLanguage(newLang);
+    });
+
+    /*******************************
+     * Generator
+     *******************************/
+    function generateWishes(){
+      const rawName = nameInput.value.trim();
+      const lang = state.lang || 'en';
+      const name = rawName || ((lang==='hi') ? 'दोस्त' : 'Friend');
+
+      const pool = [...templates[lang]];
+      const wishes = [];
+      for(let i=0;i<10;i++){
+        let tpl = pool[i % pool.length];
+        let variant = tpl.replaceAll('[NAME]', escapeHtml(name));
+        wishes.push(variant);
+      }
+      state.generated = wishes;
+      renderWishes();
+      
+      // If user generated a wish, use this name for sharing
+      state.currentUserName = rawName; 
+    }
+
+    function renderWishes(){
+      wishesGrid.innerHTML = '';
+      (state.generated || []).forEach((text, idx) => {
+        const card = document.createElement('div');
+        card.className = 'wish-card';
+        card.innerHTML = `
+          <div class="wish-text" id="wishText${idx}">${text}</div>
+          <div class="wish-meta">
+            <div style="font-size:12px; color:var(--muted)">#${idx+1}</div>
+            <div style="display:flex; gap:8px">
+              <button class="mini-btn share" data-idx="${idx}" style="color:#fff">Share</button>
+            </div>
+          </div>
+        `;
+        wishesGrid.appendChild(card);
+      });
+
+      wishesGrid.querySelectorAll('.mini-btn.share').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const i = +btn.dataset.idx;
+          openShareModalWithText(state.generated[i]);
+        });
+      });
+    }
+
+    clearBtn.addEventListener('click', ()=>{
+      nameInput.value='';
+      state.generated = [];
+      wishesGrid.innerHTML='';
+    });
+
+    genBtn.addEventListener('click', generateWishes);
+
+    document.getElementById('genOpenBtn').addEventListener('click', ()=>{
+      window.scrollTo({top: document.getElementById('generatorSection').offsetTop - 20, behavior:'smooth'});
+      document.getElementById('nameInput').focus();
+    });
+
+    /*******************************
+     * Photos
+     *******************************/
+    function handleFile(e, targetImg){
+      const f = e.target.files && e.target.files[0];
+      if(!f) return;
+      const reader = new FileReader();
+      reader.onload = (ev)=>{
+        targetImg.src = ev.target.result;
+        // Sync previews
+        if(targetImg === previewImg) miniPreview.src = ev.target.result;
+        else { previewImg.src = ev.target.result; miniPreview.src = ev.target.result; }
+      };
+      reader.readAsDataURL(f);
+    }
+    fileInput.addEventListener('change', (e)=> handleFile(e, previewImg));
+    fileInput2.addEventListener('change', (e)=> handleFile(e, miniPreview));
+
+    resetPhoto.addEventListener('click', ()=>{
+      miniPreview.src = 'images.jpeg';
+      previewImg.src = 'images.jpeg';
+      fileInput2.value = '';
+      fileInput.value = '';
+    });
+
+    applyOverlay.addEventListener('click', ()=>{
+      const name = nameInput.value.trim() || (state.lang==='hi' ? 'दोस्त' : 'Friend');
+      createCanvasWithName(name);
+    });
+
+    downloadImage.addEventListener('click', ()=>{
+      const link = document.createElement('a');
+      link.href = previewImg.src;
+      link.download = 'ny2026_wish.jpg';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    });
+
+    /*******************************
+     * Location & Clock
+     *******************************/
+    function updateClocks(){
+      const now = new Date();
+      liveClock.textContent = now.toLocaleTimeString();
+      localClock.textContent = now.toLocaleString();
+      tzName.textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
+    }
+    setInterval(updateClocks, 1000);
+    updateClocks();
+
+    /*******************************
+     * SHARING LOGIC (UPGRADED)
+     *******************************/
+    
+    // Construct the viral link
+    function getShareLink() {
+        // Prefer the name user typed, otherwise shared name, otherwise "Friend"
+        const nameToShare = nameInput.value.trim() || state.sharedName || "Friend";
+        const baseUrl = window.location.origin + window.location.pathname;
+        return `${baseUrl}?n=${encodeURIComponent(nameToShare)}`;
+    }
+
+    function buildPlatformUrl(platform, message, link){
+      const encodedMsg = encodeURIComponent(message);
+      const encodedLink = encodeURIComponent(link);
+      const combined = `${encodedMsg}%0A%0A${encodedLink}`; // %0A is newline
+      
+      switch(platform){
+        case 'whatsapp': return `https://wa.me/?text=${combined}`;
+        case 'facebook': return `https://www.facebook.com/sharer/sharer.php?u=${encodedLink}&quote=${encodedMsg}`;
+        case 'twitter': return `https://twitter.com/intent/tweet?text=${combined}`;
+        case 'telegram': return `https://t.me/share/url?url=${encodedLink}&text=${encodedMsg}`;
+        default: return null;
+      }
+    }
+
+    function openShareModalWithText(message, platform){
+      // Generate the dynamic link
+      const magicLink = getShareLink();
+      const fullMessage = `${message}\n\n👇 See my surprise for you:\n${magicLink}`;
+      
+      sharePlatform.textContent = platform ? `Share on ${platform}` : 'Share';
+      shareMessage.value = fullMessage;
+      
+      openPlatform.onclick = ()=>{
+        const url = buildPlatformUrl(platform, message, magicLink);
+        if(!url && platform !== 'copy' && platform !== 'native'){
+            // fallback
+            alert('Please copy the message.'); 
+            return; 
+        }
+        if(url) window.open(url, '_blank', 'noopener');
+      };
+
+      nativeShare.onclick = async ()=>{
+        if(navigator.share){
+            // UPGRADE: Native share with Link
+            await navigator.share({
+                title: 'Happy New Year 2026',
+                text: message,
+                url: magicLink
+            });
+            showShareModal(false);
+        } else {
+            alert('Not supported. Use Copy.');
+        }
+      };
+
+      copyShare.onclick = ()=>{
+        navigator.clipboard?.writeText(fullMessage).then(()=>{
+          copyShare.textContent = 'Copied!';
+          setTimeout(()=>copyShare.textContent = 'Copy Message', 1500);
+        });
+      };
+
+      showShareModal(true);
+    }
+
+    // Bind share buttons
+    shareButtons.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const platform = btn.dataset.platform;
+        // Determine message
+        const baseMsg = (state.generated && state.generated[0]) ? state.generated[0] : "Sending you a special Golden Wish for New Year 2026! ✨";
+        
+        if(platform === 'copy'){
+             const magicLink = getShareLink();
+             const fullTxt = `${baseMsg}\n${magicLink}`;
+             navigator.clipboard?.writeText(fullTxt).then(()=>{ 
+                 btn.textContent='Copied'; 
+                 setTimeout(()=>btn.textContent='Copy Link',1200);
+             });
+             return;
+        }
+        
+        openShareModalWithText(baseMsg, platform);
+      });
+    });
+
+    shareHero.addEventListener('click', ()=>{
+      const baseMsg = "I made a special New Year wish for you!";
+      openShareModalWithText(baseMsg, 'whatsapp');
+    });
+
+    closeShare.addEventListener('click', ()=> showShareModal(false));
+
+    /*******************************
+     * Audio
+     *******************************/
+    let musicPlaying = false;
+    musicToggle.addEventListener('click', ()=>{
+      if(!musicPlaying){
+        bgMusic.play().catch(e=>console.log(e));
+        musicPlaying = true;
+        musicToggle.textContent = 'Pause Music';
+      } else {
+        bgMusic.pause();
+        musicPlaying = false;
+        musicToggle.textContent = 'Play Music';
+      }
+    });
+
+    // Detect location dummy
+    document.getElementById('locationDisplay').textContent = "Locating...";
+    setTimeout(()=>{
+        document.getElementById('locationDisplay').textContent = "India (Detected)";
+    }, 2000);
+
+    initLangFlow();
+
+  </script>
+</body>
+</html>
